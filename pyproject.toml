@@ -1,0 +1,43 @@
+[project]
+name = "dispute-triage-agent"
+version = "0.1.0"
+description = "Sorts card-payment disputes: an LLM reads the message, plain code decides what happens next"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.21",
+    "fastapi>=0.160",
+    "pydantic-ai-slim[openai]>=2.80,<3",
+    "pydantic-settings>=2.10",
+    "python-dotenv>=1",
+    "sqlalchemy[asyncio]>=2.0.40",
+    "uvicorn[standard]>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27",
+    "pydantic-evals>=2.80,<3",
+    "pytest>=9",
+    "pytest-asyncio>=1.3",
+    "ruff>=0.15",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dispute_triage"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
