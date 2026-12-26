@@ -59,15 +59,24 @@ uv run python -m evals.run --model deepseek:deepseek-flash --repeat 3
 | | category | payments | next step | safe |
 |---|---|---|---|---|
 | Keyword baseline | 18/28 | 20/28 | 19/28 | 26/28 |
+| `deepseek:deepseek-flash`, 3 runs | 81/84 | 79/84 | 84/84 | 84/84 |
 
 The baseline uses keywords and no model, and shows what an LLM has to beat. It got 17 of the first
 20 next steps right, because the same cases were in view while it was written. The last 8 were added
 afterwards, and it got 2 of those.
 
-No LLM has been scored yet.
+The LLM was scored on 26 December 2026. Its misses came from three messages, and none changed the
+next step:
+
+- **A declined first try, described as a double charge:** it answered "unclear" instead of
+  "duplicate" in all three runs.
+- **A stolen card, with no payment named:** it pointed to that day's pending fuel payment each time.
+- **Two correct purchases, with a statement request:** it listed both payments in one run of three.
 
 ## Known limits
 
+- The messages, the expected answers and the prompt have the same author, so real messages would
+  probably score lower.
 - 28 messages, all invented, are enough to catch mistakes but not to prove quality.
 - The safety score counts only cases that needed a person. It does not count cases sent to a person
   for no reason; the next-step score shows those.
